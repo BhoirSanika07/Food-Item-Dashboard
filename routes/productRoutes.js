@@ -1,0 +1,10 @@
+const express = require('express');
+const r = express.Router();
+const { getAllProducts, updateProduct, createProduct, deleteProduct } = require('../controllers/productController');
+const { protect } = require('../middleware/authMiddleware');
+r.use(protect);
+r.get('/',     getAllProducts);
+r.post('/',    createProduct);
+r.put('/:id',  updateProduct);
+r.delete('/:id', deleteProduct);
+module.exports = r;

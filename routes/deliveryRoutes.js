@@ -1,0 +1,10 @@
+const express = require('express');
+const r = express.Router();
+const { getAll, updatePartner, createPartner, seedDeliveryPartners } = require('../controllers/deliveryController');
+const { protect } = require('../middleware/authMiddleware');
+r.post('/seed', seedDeliveryPartners);
+r.use(protect);
+r.get('/',    getAll);
+r.post('/',   createPartner);
+r.put('/:id', updatePartner);
+module.exports = r;

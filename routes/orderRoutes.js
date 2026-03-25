@@ -1,0 +1,10 @@
+const express = require('express');
+const r = express.Router();
+const { getAllOrders, getOrder, updateStatus, getOrderStats } = require('../controllers/orderController');
+const { protect } = require('../middleware/authMiddleware');
+r.use(protect);
+r.get('/',              getAllOrders);
+r.get('/stats/summary', getOrderStats);
+r.get('/:id',           getOrder);
+r.put('/:id/status',    updateStatus);
+module.exports = r;
